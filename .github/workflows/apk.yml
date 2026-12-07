@@ -17,20 +17,18 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
       - name: APK derle
-        run: gradle :app:assembleRelease --no-daemon
-      - name: APK'yı adlandır
-        run: cp app/build/outputs/apk/release/app-release.apk BuyuluYapboz-v1.${{ github.run_number }}.apk
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk BuyuluYapboz-v1.${{ github.run_number }}.apk
       - uses: actions/upload-artifact@v4
         with:
           name: BuyuluYapboz-apk
           path: BuyuluYapboz-v1.${{ github.run_number }}.apk
       - name: Sürüm sayfasına koy
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v1.${{ github.run_number }}
-          name: Büyülü Yapboz v1.${{ github.run_number }}
-          files: BuyuluYapboz-v1.${{ github.run_number }}.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.${{ github.run_number }}" "BuyuluYapboz-v1.${{ github.run_number }}.apk" \
+            --title "Büyülü Yapboz v1.${{ github.run_number }}" --notes "Otomatik derleme" --target "${{ github.sha }}"
