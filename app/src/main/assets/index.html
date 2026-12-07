@@ -148,7 +148,7 @@ select{min-height:44px;font:inherit;font-size:16px;font-weight:700;background:va
     <div class="mine-h"><span class="busy" id="busy"></span><button class="rst" id="bReset">İlerlemeyi sıfırla</button></div>
     <div class="empty" id="empty"><b>Henüz görsel yok</b>Aşağıdaki “+ Görsel ekle”ye dokun, galeriden istediğin kadar resim seç. Önce hepsi 15 parça olarak karışık sırayla gelir; bitince 30, 45, 60, 75 ve 100 parçayla yeniden başlar.</div>
     <div class="mine" id="mine"></div>
-    <p class="note">İlk 6 sahne oyunla birlikte gelir. Kendi resimlerini de ekleyebilirsin; en iyi sonuç için dikey (9:16) resimler kullan. Eklediğin görseller yalnızca bu cihazda saklanır.</p>
+    <p class="note">Oyunla gelen görseller silinemez. Kendi resimlerini de ekleyebilirsin; en iyi sonuç için dikey (9:16) resimler kullan. Eklediğin görseller yalnızca bu cihazda saklanır.</p>
   </div>
 </section>
 
@@ -168,71 +168,11 @@ select{min-height:44px;font:inherit;font-size:16px;font-weight:700;background:va
     <div class="row"><button class="b" id="wAgain">Tekrar</button><button class="b p" id="wNext">Sonraki</button></div></div>
 </div>
 </div>
+<script src="gorseller.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
-const stars=(n,seed,h=600)=>{let s=seed,o='';const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<n;i++){const x=r()*600,y=r()*h,z=r()*1.8+.4;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${z.toFixed(2)}" fill="#fff" opacity="${(.4+r()*.6).toFixed(2)}"/>`}return o};
-const svg=b=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">${b}</svg>`;
-
-const SCENES=[
-{name:'Ay Işığında Şato',s:()=>svg(`<defs><linearGradient id="a" x2="0" y2="1"><stop offset="0" stop-color="#1b1450"/><stop offset=".6" stop-color="#5a3c8c"/><stop offset="1" stop-color="#e48a6a"/></linearGradient><radialGradient id="m"><stop offset="0" stop-color="#fff8dc"/><stop offset=".6" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient><linearGradient id="w" x2="0" y2="1"><stop offset="0" stop-color="#2a4a8a"/><stop offset="1" stop-color="#0c1430"/></linearGradient></defs>
-<rect width="600" height="600" fill="url(#a)"/>${stars(70,3,330)}<circle cx="450" cy="120" r="110" fill="url(#m)"/><circle cx="450" cy="120" r="52" fill="#fff6d4"/><circle cx="432" cy="108" r="9" fill="#efe0b0"/><circle cx="465" cy="135" r="6" fill="#efe0b0"/>
-<path d="M0 420 L120 330 L210 380 L320 300 L430 370 L600 320 V600 H0Z" fill="#2b1f4d"/>
-<path d="M150 410 V250 h30 v-20 l25-50 25 50 v20 h30 v60 h40 v-90 l30-60 30 60 v90 h40 v-40 h30 v-20 l20-40 20 40 v20 h30 V410Z" fill="#17112f"/>
-<g fill="#ffd36b"><rect x="196" y="270" width="10" height="18" rx="5"/><rect x="306" y="250" width="10" height="20" rx="5"/><rect x="306" y="300" width="10" height="16" rx="5"/><rect x="396" y="320" width="10" height="16" rx="5"/><rect x="250" y="340" width="12" height="18" rx="6"/></g>
-<path d="M0 430 Q300 400 600 430 V600 H0Z" fill="url(#w)"/><path d="M380 440 h140 M400 470 h100 M420 500 h60" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-<path d="M0 520 Q80 470 160 510 T320 500 V600 H0Z" fill="#0a0820"/><path d="M60 500 l18-60 18 60Z M100 505 l14-46 14 46Z" fill="#0a0820"/>`)},
-{name:'Bilge Baykuş',s:()=>svg(`<defs><radialGradient id="b" cx=".5" cy=".35"><stop offset="0" stop-color="#3d6a9e"/><stop offset="1" stop-color="#0d1838"/></radialGradient><radialGradient id="e"><stop offset="0" stop-color="#ffcf3f"/><stop offset="1" stop-color="#e07a10"/></radialGradient></defs>
-<rect width="600" height="600" fill="url(#b)"/>${stars(60,11)}<circle cx="120" cy="110" r="60" fill="#f7efcf" opacity=".9"/><circle cx="140" cy="100" r="60" fill="#2a4a7e"/>
-<path d="M-10 470 Q200 430 330 455 T610 420" stroke="#3a2412" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M470 430 q40-50 100-40 M90 455 q-20-50-70-55" stroke="#3a2412" stroke-width="14" fill="none" stroke-linecap="round"/>
-<g fill="#4f8a3a"><ellipse cx="540" cy="385" rx="30" ry="14" transform="rotate(-20 540 385)"/><ellipse cx="40" cy="400" rx="28" ry="12" transform="rotate(30 40 400)"/></g>
-<path d="M300 170 C200 170 180 260 190 340 C200 420 250 460 300 460 C350 460 400 420 410 340 C420 260 400 170 300 170Z" fill="#8b5a2b"/>
-<path d="M300 300 C250 300 235 360 245 400 C260 445 340 445 355 400 C365 360 350 300 300 300Z" fill="#e9d2a6"/>
-<g fill="#8b5a2b" opacity=".55">${[0,1,2].map(i=>[0,1,2,3].map(j=>`<path d="M${262+j*25} ${330+i*30} q6 8 12 0"  stroke="#8b5a2b" stroke-width="3" fill="none"/>`).join('')).join('')}</g>
-<path d="M205 190 L225 140 L255 180Z M395 190 L375 140 L345 180Z" fill="#6e4520"/>
-<circle cx="255" cy="250" r="44" fill="#f4e6c8"/><circle cx="345" cy="250" r="44" fill="#f4e6c8"/><circle cx="255" cy="250" r="28" fill="url(#e)"/><circle cx="345" cy="250" r="28" fill="url(#e)"/><circle cx="255" cy="250" r="14" fill="#140a02"/><circle cx="345" cy="250" r="14" fill="#140a02"/><circle cx="261" cy="243" r="5" fill="#fff"/><circle cx="351" cy="243" r="5" fill="#fff"/>
-<path d="M288 280 L300 310 L312 280Z" fill="#e0a12a"/><path d="M190 300 C160 360 175 420 215 445 L230 330Z M410 300 C440 360 425 420 385 445 L370 330Z" fill="#6e4520"/>
-<g stroke="#d99a2a" stroke-width="7" stroke-linecap="round"><path d="M270 458 v20 M285 458 v22 M315 458 v22 M330 458 v20"/></g>`)},
-{name:'İksir Rafı',s:()=>svg(`<defs><linearGradient id="c" x2="0" y2="1"><stop offset="0" stop-color="#3a2416"/><stop offset="1" stop-color="#1a0f08"/></linearGradient><radialGradient id="g1"><stop offset="0" stop-color="#9dffef"/><stop offset="1" stop-color="#15a39a"/></radialGradient><radialGradient id="g2"><stop offset="0" stop-color="#ffb3e6"/><stop offset="1" stop-color="#b0247e"/></radialGradient><radialGradient id="g3"><stop offset="0" stop-color="#fff2a0"/><stop offset="1" stop-color="#d98a12"/></radialGradient><radialGradient id="g4"><stop offset="0" stop-color="#c7b8ff"/><stop offset="1" stop-color="#5a33c9"/></radialGradient><radialGradient id="g5"><stop offset="0" stop-color="#b8ff9a"/><stop offset="1" stop-color="#3a8f1c"/></radialGradient></defs>
-<rect width="600" height="600" fill="url(#c)"/>${[0,1,2,3,4,5].map(i=>`<rect x="0" y="${i*100}" width="600" height="2" fill="#000" opacity=".25"/>`).join('')}
-<rect x="20" y="260" width="560" height="22" fill="#6b4220"/><rect x="20" y="500" width="560" height="22" fill="#6b4220"/><rect x="20" y="282" width="560" height="8" fill="#000" opacity=".35"/><rect x="20" y="522" width="560" height="8" fill="#000" opacity=".35"/>
-<circle cx="110" cy="200" r="58" fill="url(#g1)"/><rect x="96" y="110" width="28" height="40" fill="#bfe" opacity=".5"/><rect x="92" y="100" width="36" height="14" rx="4" fill="#8a5a2a"/>
-<path d="M215 255 L240 140 h40 L305 255Z" fill="url(#g2)"/><rect x="246" y="110" width="28" height="32" fill="#fcd" opacity=".5"/><circle cx="260" cy="104" r="12" fill="#8a5a2a"/>
-<rect x="350" y="150" width="80" height="105" rx="16" fill="url(#g3)"/><rect x="375" y="118" width="30" height="34" fill="#ffe" opacity=".5"/><rect x="370" y="108" width="40" height="12" rx="4" fill="#8a5a2a"/>
-<ellipse cx="510" cy="215" rx="42" ry="42" fill="url(#g4)"/><path d="M500 172 v-50 h20 v50" fill="#dcf" opacity=".5"/><rect x="496" y="112" width="28" height="12" rx="4" fill="#8a5a2a"/>
-<rect x="60" y="390" width="70" height="110" rx="8" fill="url(#g5)"/><rect x="80" y="350" width="30" height="42" fill="#efe" opacity=".5"/><rect x="76" y="340" width="38" height="12" rx="4" fill="#8a5a2a"/>
-<g transform="translate(190 330)"><rect width="150" height="170" rx="6" fill="#7a1f2b"/><rect x="10" y="10" width="130" height="150" rx="4" fill="none" stroke="#e8c36a" stroke-width="3"/><circle cx="75" cy="85" r="30" fill="none" stroke="#e8c36a" stroke-width="3"/><path d="M75 55 v60 M45 85 h60" stroke="#e8c36a" stroke-width="3"/></g>
-<circle cx="440" cy="450" r="50" fill="url(#g1)"/><circle cx="430" cy="440" r="14" fill="#fff" opacity=".5"/><rect x="428" y="380" width="24" height="24" fill="#bfe" opacity=".5"/><rect x="424" y="372" width="32" height="10" rx="4" fill="#8a5a2a"/>
-<g fill="#fff" opacity=".8"><circle cx="150" cy="140" r="4"/><circle cx="300" cy="120" r="3"/><circle cx="470" cy="140" r="4"/><circle cx="530" cy="360" r="3"/><circle cx="160" cy="330" r="3"/></g>
-<rect x="540" y="400" width="18" height="100" fill="#f3e6c4"/><path d="M549 400 q-10-22 0-36 q10 14 0 36" fill="#ffb93a"/>`)},
-{name:'Dağların Ejderhası',s:()=>svg(`<defs><linearGradient id="d" x2="0" y2="1"><stop offset="0" stop-color="#ff7b45"/><stop offset=".5" stop-color="#ffc06a"/><stop offset="1" stop-color="#ffe7b0"/></linearGradient></defs>
-<rect width="600" height="600" fill="url(#d)"/><circle cx="300" cy="360" r="120" fill="#fff3c4" opacity=".9"/>
-<path d="M0 420 L90 300 L160 360 L250 240 L340 350 L420 260 L520 340 L600 290 V600 H0Z" fill="#8a4a6a"/><path d="M250 240 L275 275 L262 270 L250 290 L238 270 L225 275Z M420 260 L440 290 L420 285 L405 295Z" fill="#fff"/>
-<path d="M0 470 L120 380 L220 450 L330 370 L450 450 L600 390 V600 H0Z" fill="#5a2d55"/><path d="M0 540 Q150 480 300 530 T600 510 V600 H0Z" fill="#2e1638"/>
-<g fill="#3b1530"><path d="M300 170 C260 150 200 110 120 120 C170 140 190 160 200 180 C160 175 130 190 110 210 C170 205 220 210 260 205Z"/><path d="M330 170 C370 140 430 90 510 95 C460 120 445 145 440 165 C480 160 510 175 530 195 C470 195 420 205 370 205Z"/>
-<path d="M260 210 C270 170 320 160 345 185 C365 205 360 235 340 250 C380 260 420 255 450 240 C430 270 380 285 330 275 C300 268 270 245 260 210Z"/><path d="M345 185 C350 160 370 140 395 135 C390 150 392 158 400 162 C385 168 370 178 362 195Z"/><path d="M395 135 l14-14 -2 16Z"/></g>
-<circle cx="380" cy="150" r="3" fill="#ffcf3f"/><path d="M405 148 q30 -5 50 10 q-25 0-50 0" fill="#ff5a1f"/>
-<g fill="#3b1530" opacity=".7"><path d="M80 260 l12-6 12 6 -12 -2Z"/><path d="M520 230 l10-5 10 5 -10-2Z"/></g>`)},
-{name:'Büyülü Orman',s:()=>svg(`<defs><linearGradient id="f" x2="0" y2="1"><stop offset="0" stop-color="#0b2a2e"/><stop offset="1" stop-color="#14473a"/></linearGradient><radialGradient id="l"><stop offset="0" stop-color="#fff7c0"/><stop offset=".4" stop-color="#ffcc55"/><stop offset="1" stop-color="#ffcc55" stop-opacity="0"/></radialGradient></defs>
-<rect width="600" height="600" fill="url(#f)"/>${stars(40,23,250)}
-${[[40,180,'#0f3a36'],[150,140,'#124540'],[480,160,'#124540'],[560,200,'#0f3a36']].map(([x,y,c])=>`<path d="M${x} 600 V${y+80} l-60 60 h40 l-50 60 h40 l-40 60 h140 l-40-60 h40 l-50-60 h40 l-60-60Z" fill="${c}" transform="translate(0 0)"/><path d="M${x} ${y} l-50 90 h100Z" fill="${c}"/>`).join('')}
-<path d="M0 520 Q300 470 600 520 V600 H0Z" fill="#0a2a22"/><path d="M200 600 Q260 500 300 470 Q340 500 400 600Z" fill="#c9a36a" opacity=".55"/>
-${[[300,220,1.4],[200,300,1],[410,280,1.1],[120,380,.8],[480,400,.9],[330,360,.7],[250,170,.6],[380,140,.7]].map(([x,y,k])=>`<circle cx="${x}" cy="${y}" r="${40*k}" fill="url(#l)"/><rect x="${x-8*k}" y="${y-12*k}" width="${16*k}" height="${24*k}" rx="${3*k}" fill="#ffe28a"/><rect x="${x-10*k}" y="${y-15*k}" width="${20*k}" height="${5*k}" fill="#6b4a1e"/>`).join('')}
-<g fill="#ff6fb5"><circle cx="90" cy="540" r="10"/><circle cx="520" cy="550" r="12"/><circle cx="440" cy="560" r="8"/></g><g fill="#7fe0ff"><circle cx="140" cy="560" r="8"/><circle cx="480" cy="530" r="7"/></g>
-<g fill="#b9ff8a" opacity=".9"><circle cx="60" cy="460" r="3"/><circle cx="540" cy="460" r="3"/><circle cx="180" cy="470" r="2.5"/><circle cx="420" cy="480" r="2.5"/></g>`)},
-{name:'Büyücünün Kitabı',s:()=>svg(`<defs><radialGradient id="k" cy=".6"><stop offset="0" stop-color="#3a2a7a"/><stop offset="1" stop-color="#0e0a26"/></radialGradient><radialGradient id="s"><stop offset="0" stop-color="#bff"/><stop offset="1" stop-color="#5fe1d0" stop-opacity="0"/></radialGradient></defs>
-<rect width="600" height="600" fill="url(#k)"/>${stars(55,41,360)}<circle cx="300" cy="300" r="190" fill="url(#s)" opacity=".55"/>
-<path d="M0 470 H600 V600 H0Z" fill="#4a2a18"/><path d="M0 470 H600" stroke="#7a4a28" stroke-width="6"/>
-<path d="M90 470 L300 440 L510 470 L500 395 L300 370 L100 395Z" fill="#6b1d2a"/>
-<path d="M110 400 Q200 360 300 385 V455 Q200 430 110 460Z" fill="#f5e7c4"/><path d="M490 400 Q400 360 300 385 V455 Q400 430 490 460Z" fill="#efdcb0"/>
-<g stroke="#9a7a4a" stroke-width="3" opacity=".7"><path d="M140 405 q60-18 130-5 M140 422 q60-18 130-5 M140 439 q60-18 130-5 M330 400 q70-13 130 5 M330 417 q70-13 130 5 M330 434 q70-13 130 5"/></g>
-${[[300,250,22,'#fff6c4'],[230,200,12,'#5fe1d0'],[380,180,14,'#ffb3e6'],[260,120,9,'#fff6c4'],[350,300,10,'#5fe1d0'],[200,300,8,'#ffb3e6'],[420,260,9,'#fff6c4'],[320,130,7,'#5fe1d0']].map(([x,y,r,c])=>`<path d="M${x} ${y-r*2} Q${x} ${y} ${x+r*2} ${y} Q${x} ${y} ${x} ${y+r*2} Q${x} ${y} ${x-r*2} ${y} Q${x} ${y} ${x} ${y-r*2}Z" fill="${c}"/>`).join('')}
-<path d="M300 380 C280 320 330 280 300 220 C280 170 320 130 300 90" stroke="#5fe1d0" stroke-width="3" fill="none" opacity=".6"/>
-<g transform="rotate(-25 470 520)"><rect x="390" y="512" width="170" height="12" rx="6" fill="#3a1f0e"/><circle cx="560" cy="518" r="7" fill="#e8c36a"/></g>
-<rect x="60" y="360" width="34" height="110" fill="#f3e6c4"/><path d="M77 360 q-14-30 0-50 q14 20 0 50" fill="#ffb93a"/><circle cx="77" cy="345" r="40" fill="url(#s)" opacity=".4"/>`)}
-];
-
-const BUILTIN=SCENES.map((x,i)=>({id:'s'+i,t:i,a:.5625,data:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x.s()),builtin:1,name:x.name}));
+const BUILTIN=(Array.isArray(window.GOMULU)?window.GOMULU:[]).filter(x=>x&&typeof x.f==='string').map((x,i)=>({id:'g'+i,t:i,a:Math.min(1,Math.max(.5,+x.a||.5625)),data:x.f,builtin:1}));
 const HINTS=3;
 let actx=null;
 const ac=()=>{try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}return actx};
@@ -249,8 +189,8 @@ const SFX={
 };
 const TIERS=[15,30,45,60,75,100];
 const pcOf=t=>TIERS[Math.min(t,TIERS.length-1)];
-let save={tier:0,order:[],idx:0,snd:true};try{const v=JSON.parse(localStorage.getItem('by-save6')||'null');if(v)save=Object.assign(save,v)}catch(e){}
-const persist=()=>{try{localStorage.setItem('by-save6',JSON.stringify(save))}catch(e){}};
+let save={tier:0,order:[],idx:0,snd:true};try{const v=JSON.parse(localStorage.getItem('by-save7')||'null');if(v)save=Object.assign(save,v)}catch(e){}
+const persist=()=>{try{localStorage.setItem('by-save7',JSON.stringify(save))}catch(e){}};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const idb=()=>new Promise((res,rej)=>{try{const q=indexedDB.open('by-imgs',1);q.onupgradeneeded=()=>q.result.createObjectStore('i',{keyPath:'id'});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}});
 async function dbAll(){try{const d=await idb();return await new Promise(r=>{const q=d.transaction('i').objectStore('i').getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])})}catch(e){return []}}
@@ -278,7 +218,7 @@ function startCurrent(){
   load(imgs.find(i=>i.id===save.order[save.idx]));
 }
 function load(o){
-  cur=o;img='url("'+o.data+'")';aspect=o.builtin?Math.min(1,Math.max(.4,stage.clientWidth/Math.max(1,stage.clientHeight))):o.a;[cols,rows]=gridFor(pcOf(save.tier),aspect);
+  cur=o;img='url("'+o.data+'")';aspect=o.a;[cols,rows]=gridFor(pcOf(save.tier),aspect);
   $('lv').textContent=save.tier+1;$('pr').textContent=(save.idx+1)+'/'+save.order.length;
   fit();shuffle();renderShelf();
 }
