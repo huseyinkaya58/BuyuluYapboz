@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+// GitHub Actions her derlemede çalıştırma numarasını verir; sürüm kendiliğinden artar
+// ve yeni APK eskisinin üstüne kurulur.
+def runNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'com.buyulu.yapboz'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.buyulu.yapboz'
+        minSdk 24
+        targetSdk 34
+        versionCode runNo
+        versionName "1.${runNo}"
+    }
+
+    signingConfigs {
+        // Test imzası: her derleme aynı anahtarla imzalanır.
+        // Play Store'a yüklemeden önce gizli tutulan ayrı bir anahtarla değiştirilmeli.
+        test {
+            storeFile file('test.keystore')
+            storePassword 'yapboz123'
+            keyAlias 'yapboz'
+            keyPassword 'yapboz123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.test
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
